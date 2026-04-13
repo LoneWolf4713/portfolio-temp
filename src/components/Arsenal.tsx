@@ -99,20 +99,21 @@ export default function Arsenal() {
     return (
         <section
             id="arsenal"
-            className="w-full min-h-[80vh] py-32 bg-brand-white relative overflow-hidden"
+            className="w-full min-h-[80vh] py-24 md:py-32 bg-brand-white relative overflow-hidden"
         >
             <div className="container mx-auto px-4">
-                <h2 className="text-[10vw] font-black text-brand-black leading-none uppercase tracking-tighter text-center mb-24">
+                <h2 className="text-[10vw] font-black text-brand-black leading-none uppercase tracking-tighter text-center mb-16 md:mb-24">
                     THE ARSENAL
                 </h2>
 
                 {/* Octagon Grid */}
-                <div className="flex flex-wrap justify-center max-w-6xl mx-auto gap-0 mb-20">
+                <div className="flex flex-wrap justify-center max-w-6xl mx-auto gap-0 mb-12 md:mb-20">
                     {certifications.map((cert) => (
                         <motion.div
                             key={`${cert.id}-${cert.name}`}
                             onMouseEnter={() => setHoveredCert(cert)}
                             onMouseLeave={() => setHoveredCert(null)}
+                            onClick={() => setHoveredCert(cert)} // Mobile click support
                             whileHover={{ scale: 1.05, zIndex: 10 }}
                             className="relative group cursor-crosshair"
                         >
@@ -124,7 +125,7 @@ export default function Arsenal() {
                                             ? "#FF5722"
                                             : "#0a0a0a",
                                 }}
-                                className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center transition-colors duration-300 ${octagonClip}`}
+                                className={`w-24 h-24 md:w-44 md:h-44 flex items-center justify-center transition-colors duration-300 ${octagonClip}`}
                             >
                                 {/* Padding Div (The Gap) */}
                                 <div
@@ -165,25 +166,29 @@ export default function Arsenal() {
                                 }}
                                 className="max-w-4xl px-6"
                             >
-                                <p className="font-mono text-xs text-brand-orange mb-2 uppercase tracking-[0.3em] font-bold">
+                                <p className="font-mono text-[10px] md:text-xs text-brand-orange mb-2 uppercase tracking-[0.3em] font-bold">
                                     {hoveredCert.issuer}
                                 </p>
-                                <h3 className="text-2xl md:text-4xl lg:text-5xl font-black text-brand-black uppercase tracking-tighter leading-none mb-4">
+                                <h3 className="text-xl md:text-4xl lg:text-5xl font-black text-brand-black uppercase tracking-tighter leading-none mb-4">
                                     {hoveredCert.name}
                                 </h3>
-                                <p className="font-mono text-xs md:text-sm text-gray-400 uppercase tracking-widest italic">
+                                <p className="font-mono text-[10px] md:text-sm text-gray-400 uppercase tracking-widest italic">
                                     Issued: {hoveredCert.date}
                                 </p>
                             </motion.div>
                         ) : (
-                            <motion.p
+                            <motion.div
                                 initial={{ opacity: 0 }}
-                                animate={{ opacity: 0.2 }}
-                                className="font-mono text-xs md:text-sm text-brand-black uppercase tracking-[0.4em] italic"
+                                animate={{ opacity: 1 }}
+                                className="space-y-2"
                             >
-                                // Hover an octagon to verify technical
-                                credentials
-                            </motion.p>
+                                <p className="font-mono text-[10px] md:text-sm text-brand-black/20 uppercase tracking-[0.4em] italic">
+                                    // Hover an octagon to verify technical credentials
+                                </p>
+                                <p className="font-mono text-[9px] text-brand-orange uppercase tracking-[0.2em] md:hidden">
+                                    (Tap to view details on mobile)
+                                </p>
+                            </motion.div>
                         )}
                     </AnimatePresence>
                 </div>

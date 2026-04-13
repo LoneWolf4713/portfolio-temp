@@ -45,7 +45,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             className="group relative w-full min-h-[50vh] md:min-h-[60vh] bg-brand-black rounded-[2rem] p-8 md:p-16 flex flex-col justify-between overflow-hidden border border-brand-white/5 cursor-pointer"
         >
             {/* Background Decorative Element (Subtle) */}
-            <div className="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition-opacity">
+            <div className="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition-opacity hidden md:block">
                 <ArrowUpRight className="text-brand-orange w-12 h-12" />
             </div>
 
@@ -71,26 +71,19 @@ export default function ProjectCard({ project }: { project: Project }) {
                 </motion.h3>
             </div>
 
-            {/* Hover Reveal Content */}
-            <div className="relative z-10 mt-12">
-                <motion.div
-                    variants={{
-                        initial: { opacity: 0, y: 20 },
-                        hover: { opacity: 1, y: 0 },
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end"
-                >
-                    <div className="space-y-8">
-                        <p className="text-lg md:text-xl text-brand-white/60 leading-relaxed max-w-xl">
+            {/* Content - Removed motion variants to rely on CSS for mobile visibility */}
+            <div className="relative z-10 mt-12 md:mt-12">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end opacity-100 md:opacity-0 md:group-hover:opacity-100 translate-y-0 md:translate-y-5 md:group-hover:translate-y-0 transition-all duration-500 ease-out">
+                    <div className="space-y-6 md:space-y-8">
+                        <p className="text-lg md:text-xl text-brand-white/60 leading-relaxed max-w-xl font-medium">
                             {project.description}
                         </p>
 
-                        <div className="flex flex-wrap gap-3">
+                        <div className="flex flex-wrap gap-2 md:gap-3">
                             {project.tech.map((tag) => (
                                 <span
                                     key={tag}
-                                    className="px-4 py-1.5 rounded-full border border-brand-white/10 text-xs md:text-sm font-mono text-brand-white/80"
+                                    className="px-3 py-1 md:px-4 md:py-1.5 rounded-full border border-brand-white/10 text-[10px] md:text-sm font-mono text-brand-white/80 font-medium"
                                 >
                                     {tag}
                                 </span>
@@ -103,31 +96,37 @@ export default function ProjectCard({ project }: { project: Project }) {
                             <p className="font-mono text-[10px] uppercase text-brand-white/30 tracking-[0.2em] mb-2">
                                 Technical Impact
                             </p>
-                            <p className="text-brand-orange font-bold text-lg">
+                            <p className="text-brand-orange font-bold text-base md:text-lg">
                                 {project.metrics}
                             </p>
                         </div>
 
-                        <div className="flex gap-8">
+                        <div className="flex gap-6 md:gap-8">
                             {project.links.code && (
                                 <a
                                     href={project.links.code}
-                                    className="flex items-center gap-2 text-brand-white hover:text-brand-orange transition-colors font-bold uppercase text-sm tracking-widest"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-2 text-brand-white hover:text-brand-orange transition-colors font-bold uppercase text-xs md:text-sm tracking-widest"
+                                    onPointerDownCapture={(e) => e.stopPropagation()}
                                 >
-                                    Code <Github size={16} />
+                                    Code <Github size={14} />
                                 </a>
                             )}
                             {project.links.demo && (
                                 <a
                                     href={project.links.demo}
-                                    className="flex items-center gap-2 text-brand-white hover:text-brand-orange transition-colors font-bold uppercase text-sm tracking-widest"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-2 text-brand-white hover:text-brand-orange transition-colors font-bold uppercase text-xs md:text-sm tracking-widest"
+                                    onPointerDownCapture={(e) => e.stopPropagation()}
                                 >
-                                    Live <ExternalLink size={16} />
+                                    Live <ExternalLink size={14} />
                                 </a>
                             )}
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
 
             {/* Hover background effect */}
@@ -136,7 +135,7 @@ export default function ProjectCard({ project }: { project: Project }) {
                     initial: { opacity: 0 },
                     hover: { opacity: 0.03 },
                 }}
-                className="absolute inset-0 bg-brand-orange pointer-events-none"
+                className="absolute inset-0 bg-brand-orange pointer-events-none hidden md:block"
             />
         </motion.div>
     );

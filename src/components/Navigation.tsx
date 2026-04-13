@@ -57,16 +57,16 @@ export default function Navigation() {
         delay: 1,
         ease: [0.16, 1, 0.3, 1] 
       }}
-      className="fixed top-8 left-1/2 -translate-x-1/2 z-50 w-fit max-w-[95vw]"
+      className="fixed top-4 md:top-8 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none"
     >
-      <nav className="bg-brand-black/90 backdrop-blur-md px-4 md:px-6 py-3 rounded-full flex items-center gap-3 md:gap-6 shadow-2xl border border-brand-white/5">
+      <nav className="bg-brand-black/90 backdrop-blur-md px-4 md:px-6 py-3 rounded-full flex items-center gap-4 md:gap-6 shadow-2xl border border-brand-white/5 pointer-events-auto max-w-full overflow-x-auto no-scrollbar whitespace-nowrap">
         {navItems.map((item) => (
           <button
             key={item.id}
             onClick={() => scrollToSection(item.id)}
             aria-label={`Scroll to ${item.label} section`}
             className={`
-              text-[10px] md:text-sm font-bold uppercase tracking-widest transition-colors duration-300 outline-none focus-visible:text-brand-orange
+              text-[9px] md:text-sm font-bold uppercase tracking-widest transition-colors duration-300 outline-none focus-visible:text-brand-orange flex-shrink-0
               ${active === item.id ? 'text-brand-orange' : 'text-brand-white hover:text-brand-orange'}
             `}
           >
