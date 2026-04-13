@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-white text-brand-black font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Custom Selection styling */
+  ::selection {
+    @apply bg-brand-orange text-brand-white;
+  }
+
+  /* Hide scrollbar for a cleaner look while keeping functionality */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
