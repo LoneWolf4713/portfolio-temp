@@ -45,11 +45,11 @@ const repos = [
 ];
 
 const initialPositions = [
-  { top: "15%", left: "10%" },
-  { top: "50%", left: "60%" },
-  { top: "60%", left: "15%" },
-  { top: "20%", left: "55%" },
-  { top: "40%", left: "30%" },
+  { top: "10%", left: "10%" },
+  { top: "45%", left: "60%" },
+  { top: "55%", left: "15%" },
+  { top: "15%", left: "55%" },
+  { top: "35%", left: "30%" },
 ];
 
 export default function OpenSource() {
@@ -58,21 +58,40 @@ export default function OpenSource() {
   return (
     <section 
       id="opensource"
-      className="relative w-full bg-gray-50 border-t-2 border-brand-black overflow-hidden"
+      className="relative w-full bg-gray-50 border-t-2 border-brand-black overflow-hidden font-sans"
     >
-      {/* Stats Header */}
-      <div className="px-8 md:px-24 pt-24 pb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-8 relative z-10">
-        <div>
-          <h2 className="font-black text-4xl md:text-7xl lg:text-8xl text-brand-black uppercase tracking-tighter leading-none">
-            OPEN SOURCE <br /> ECOSYSTEM
-          </h2>
-        </div>
-        <div className="flex flex-wrap gap-4">
-          <div className="flex items-center gap-2 font-mono text-brand-blue border-2 border-brand-blue rounded-full px-6 py-2 text-sm font-bold bg-white">
-            651+ STARS
+      {/* High-Impact Typographic Header */}
+      <div className="px-8 md:px-24 pt-24 pb-12 relative z-10">
+        <div className="flex flex-col gap-6">
+          <div className="space-y-2">
+            <p className="font-mono text-brand-orange text-sm md:text-base uppercase tracking-[0.4em] font-bold">
+              // Global Impact
+            </p>
+            <h2 className="font-black text-5xl md:text-7xl lg:text-8xl text-brand-black uppercase tracking-tighter leading-[0.85]">
+              OPEN SOURCE <br /> ECOSYSTEM IMPACT
+            </h2>
           </div>
-          <div className="flex items-center gap-2 font-mono text-brand-blue border-2 border-brand-blue rounded-full px-6 py-2 text-sm font-bold bg-white">
-            18 FORKS
+
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mt-8 border-t border-brand-black/10 pt-12">
+            <div className="flex flex-col gap-2">
+              <h3 className="font-black text-7xl md:text-9xl text-brand-blue uppercase tracking-tighter leading-none">
+                651+ <span className="text-brand-black">STARS</span>
+              </h3>
+              <p className="font-mono text-xs md:text-sm text-brand-black/40 uppercase tracking-[0.3em] font-bold">
+                Across 50+ repositories and counting.
+              </p>
+            </div>
+
+            <div className="max-w-sm">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2 font-mono text-brand-blue border-2 border-brand-blue rounded-full px-6 py-2 text-sm font-bold bg-white">
+                  18+ FORKS
+                </div>
+              </div>
+              <p className="font-mono text-[10px] md:text-xs text-brand-black uppercase tracking-[0.2em] animate-pulse font-bold">
+                // Go ahead, drag and play around with them.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -80,12 +99,12 @@ export default function OpenSource() {
       {/* Sandbox Container */}
       <div 
         ref={containerRef}
-        className="relative w-full h-[85vh] md:h-[80vh] px-8 overflow-hidden cursor-crosshair"
+        className="relative w-full h-[80vh] md:h-[75vh] px-8 overflow-hidden cursor-crosshair border-t border-brand-black/5"
       >
-        {/* Massive Background Text */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center select-none pointer-events-none z-0">
-          <h2 className="text-[15vw] font-black text-brand-black/[0.03] leading-none uppercase text-center">
-            OPEN <br /> SOURCE
+        {/* Subtle Watermark */}
+        <div className="absolute inset-0 flex items-center justify-center select-none pointer-events-none z-0">
+          <h2 className="text-[20vw] font-black text-brand-black opacity-[0.015] leading-none uppercase text-center font-sans tracking-tight">
+            PUBLIC
           </h2>
         </div>
 
@@ -99,11 +118,6 @@ export default function OpenSource() {
               initialPos={initialPositions[idx]}
             />
           ))}
-        </div>
-
-        {/* Interaction Hint */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] font-mono text-brand-black/30 uppercase tracking-[0.4em] animate-pulse pointer-events-none">
-          Click to View // Drag to Throw
         </div>
       </div>
     </section>

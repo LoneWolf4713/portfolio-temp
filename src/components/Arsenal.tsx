@@ -99,12 +99,20 @@ export default function Arsenal() {
     return (
         <section
             id="arsenal"
-            className="w-full min-h-[80vh] py-24 md:py-32 bg-brand-white relative overflow-hidden"
+            className="w-full min-h-[80vh] py-24 md:py-32 bg-brand-white relative overflow-hidden font-sans"
         >
             <div className="container mx-auto px-4">
-                <h2 className="text-[10vw] font-black text-brand-black leading-none uppercase tracking-tighter text-center mb-16 md:mb-24">
-                    THE ARSENAL
-                </h2>
+                <div className="mb-16 md:mb-24 text-center">
+                    <p className="font-mono text-brand-orange text-sm md:text-base uppercase tracking-[0.4em] font-bold mb-4">
+                        // Verified Expertise
+                    </p>
+                    <h2 className="text-[10vw] font-black text-brand-black leading-none uppercase tracking-tighter font-sans">
+                        THE ARSENAL
+                    </h2>
+                    <p className="mt-6 text-lg md:text-xl text-brand-black/60 font-medium max-w-2xl mx-auto font-sans leading-tight">
+                        A collection of technical certifications and specializations focused on open-source, backend architecture, and AI engineering.
+                    </p>
+                </div>
 
                 {/* Octagon Grid */}
                 <div className="flex flex-wrap justify-center max-w-6xl mx-auto gap-0 mb-12 md:mb-20">
@@ -169,10 +177,10 @@ export default function Arsenal() {
                                 <p className="font-mono text-[10px] md:text-xs text-brand-orange mb-2 uppercase tracking-[0.3em] font-bold">
                                     {hoveredCert.issuer}
                                 </p>
-                                <h3 className="text-xl md:text-4xl lg:text-5xl font-black text-brand-black uppercase tracking-tighter leading-none mb-4">
+                                <h3 className="text-xl md:text-4xl lg:text-5xl font-black text-brand-black uppercase tracking-tighter leading-none mb-4 font-sans">
                                     {hoveredCert.name}
                                 </h3>
-                                <p className="font-mono text-[10px] md:text-sm text-gray-400 uppercase tracking-widest italic">
+                                <p className="font-mono text-[10px] md:text-sm text-gray-400 uppercase tracking-widest italic font-bold">
                                     Issued: {hoveredCert.date}
                                 </p>
                             </motion.div>
@@ -180,12 +188,12 @@ export default function Arsenal() {
                             <motion.div
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="space-y-2"
+                                className="space-y-2 font-mono"
                             >
-                                <p className="font-mono text-[10px] md:text-sm text-brand-black/20 uppercase tracking-[0.4em] italic">
-                                    // Hover an octagon to verify technical credentials
+                                <p className="font-mono text-[10px] md:text-sm text-brand-black/20 uppercase tracking-[0.4em] italic font-bold">
+                                    // Verify technical credentials
                                 </p>
-                                <p className="font-mono text-[9px] text-brand-orange uppercase tracking-[0.2em] md:hidden">
+                                <p className="font-mono text-[9px] text-brand-orange uppercase tracking-[0.2em] md:hidden font-bold">
                                     (Tap to view details on mobile)
                                 </p>
                             </motion.div>
@@ -196,7 +204,7 @@ export default function Arsenal() {
 
             {/* Background Decorative Element */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 opacity-[0.02] pointer-events-none">
-                <h2 className="text-[40vw] font-black text-brand-black uppercase">
+                <h2 className="text-[40vw] font-black text-brand-black uppercase font-sans">
                     BADGE
                 </h2>
             </div>

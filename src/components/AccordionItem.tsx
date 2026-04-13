@@ -56,12 +56,12 @@ export default function AccordionItem({ item }: { item: Experience }) {
             className="overflow-hidden bg-brand-black border-t border-brand-white/5"
           >
             <div className="flex flex-col md:flex-row gap-8 p-8 md:p-12 md:pl-24">
-              {/* Hexagonal Image Badge */}
+              {/* Octagonal Image Badge */}
               <div className="relative w-24 h-24 flex-shrink-0 mx-auto md:mx-0">
                 <img 
                   src={item.image} 
                   alt={item.role}
-                  className="w-full h-full object-cover bg-brand-white/10 [clip-path:polygon(50%_0%,_100%_25%,_100%_75%,_50%_100%,_0%_75%,_0%_25%)]"
+                  className="w-full h-full object-cover bg-brand-white/10 [clip-path:polygon(30%_0%,_70%_0%,_100%_30%,_100%_70%,_70%_100%,_30%_100%,_0%_70%,_0%_30%)]"
                 />
               </div>
 
